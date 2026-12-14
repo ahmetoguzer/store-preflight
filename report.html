@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample report: Store Preflight</title>
+    <link rel="stylesheet" crossorigin href="./assets/site-CqAFYwPv.css">
+  </head>
+  <body>
+    <main class="page report">
+      <h1>Sample report: Organic Maps 2026.12.02-5-FDroid (26120205)</h1>
+<p>Checked by hand on <time datetime="2026-12-11">11 December 2026</time>. Android only; Store Preflight is not available yet.</p>
+<h2>What was checked</h2>
+<dl><dt>App</dt><dd>Organic Maps</dd><dt>Version</dt><dd>2026.12.02-5-FDroid (26120205)</dd><dt>SHA-256 of the file</dt><dd><code>87c274574c7428bd7e6c8b9fe5d47645f9b877a00621570146e0f692b1ec20e1</code></dd></dl>
+<p><a class="link" href="https://f-droid.org/repo/app.organicmaps_26120205.apk">Download the file that was checked</a></p>
+<h2>16 KB memory pages</h2>
+<div class="block">
+<p class="result"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>Result: Meets the rule</p>
+<p>16 KB is 16384 bytes.</p>
+<dl><dt>Evidence:</dt><dd><pre>The APK has native libraries for four ABIs. The rule covers the two 64-bit ones, <code>lib/arm64-v8a/liborganicmaps.so</code> and <code>lib/x86_64/liborganicmaps.so</code>. Every <code>LOAD</code> segment of both has alignment <code>0x4000</code> (16384 bytes = 2**14), so each is at least 16384. <code>zipalign -c -P 16 -v 4</code> ends with <code>Verification successful</code> and exit code 0. All four libraries are stored compressed (<code>OK - compressed</code>) and the manifest sets <code>android:extractNativeLibs=true</code>, so the installer extracts them; the 32-bit libraries (<code>armeabi-v7a</code>, <code>x86</code>) are outside the rule and were not read with <code>llvm-readelf</code>.</pre></dd><dt>Steps to repeat:</dt><dd><ol><li>Download <code>app.organicmaps_26120205.apk</code> from the source link above, then run <code>shasum -a 256 app.organicmaps_26120205.apk</code> in its folder; the hash must be <code>87c274574c7428bd7e6c8b9fe5d47645f9b877a00621570146e0f692b1ec20e1</code>.</li><li><code>unzip -l app.organicmaps_26120205.apk &quot;lib/*&quot;</code>; list the native libraries.</li><li><code>unzip -p app.organicmaps_26120205.apk lib/arm64-v8a/liborganicmaps.so | llvm-readelf -lW - | grep LOAD</code>; every line&#39;s last column (<code>Align</code>) must be <code>0x4000</code> or larger.</li><li><code>unzip -p app.organicmaps_26120205.apk lib/x86_64/liborganicmaps.so | llvm-readelf -lW - | grep LOAD</code>; same test as step 3.</li><li><code>zipalign -c -P 16 -v 4 app.organicmaps_26120205.apk | grep -E &quot;lib/|Verification&quot;</code>; must end with <code>Verification successful</code>. Without <code>-v</code> and the pipe, <code>zipalign -c -P 16 4 &lt;apk&gt;</code> exits 0.</li></ol></dd></dl>
+</div>
+<h2>Foreground services</h2>
+<div class="block">
+<p class="result"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h10"/></svg>Result: Not checked</p>
+<dl><dt>Reason:</dt><dd>WorkManager&#39;s <code>SystemForegroundService</code> is enabled and declares no type; the manifest cannot show whether a worker runs it in the foreground, and the check&#39;s method does not say whether such a service counts.</dd></dl>
+</div>
+      <p>Google gives <time datetime="2027-02-01">1 February 2027</time> as the deadline for 16 KB memory pages (source: <a href="https://developer.android.com/guide/practices/page-sizes">Google's page</a>, read on <time datetime="2026-12-11">11 December 2026</time>).</p>
+      <p><a class="link" href="./index.html">Back to Store Preflight</a></p>
+    </main>
+  </body>
+</html>
